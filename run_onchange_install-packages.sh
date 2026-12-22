@@ -114,6 +114,7 @@ install_pkg fzf direnv git ripgrep bat jq zoxide nodejs npm luarocks eza neovim
 if has_cmd npm; then
   $SUDO npm i -g @anthropic-ai/claude-code
   $SUDO npm i -g pyright
+  $SUDO npm i -g tree-sitter-cli
 else
   echo "npm not found. Cannot install claude-code."
 fi

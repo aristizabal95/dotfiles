@@ -1,0 +1,9 @@
+[user]
+	email = alejandro.aristizabal24@gmail.com
+	name = Alejandro Aristizabal
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential
