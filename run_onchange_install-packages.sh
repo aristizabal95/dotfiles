@@ -112,9 +112,11 @@ install_pkg fzf direnv git ripgrep bat jq zoxide nodejs npm luarocks eza neovim
 
 # -- npm dependencies --
 if has_cmd npm; then
-  $SUDO npm i -g @anthropic-ai/claude-code
-  $SUDO npm i -g pyright
-  $SUDO npm i -g tree-sitter-cli
+  # Homebrew's npm prefix is user-owned; sudo would leave root-owned files in it
+  if [ "$(uname -s)" = "Darwin" ]; then NPM_SUDO=""; else NPM_SUDO="$SUDO"; fi
+  if ! has_cmd claude; then $NPM_SUDO npm i -g @anthropic-ai/claude-code; fi
+  $NPM_SUDO npm i -g pyright
+  $NPM_SUDO npm i -g tree-sitter-cli
 else
   echo "npm not found. Cannot install claude-code."
 fi

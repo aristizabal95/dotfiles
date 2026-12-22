@@ -1,2 +1,8 @@
 .oh-my-zsh/cache/*
 .oh-my-zsh/custom/*
+
+# Repo-only files, not meant for $HOME
+CLAUDE.md
+custom_nvim
+custom_themes
+selected
